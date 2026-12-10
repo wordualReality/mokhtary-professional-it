@@ -62,6 +62,8 @@
 @import "./pages/apps-page.css";
 @import "./pages/ki-automation-page.css";
 @import "./pages/showcase-faktum-page.css";
+@import "./pages/aktuelles-page.css";
+@import "./components/cross-domain-referral.css";
 
 @import "./mockups/phone-frame.css";
 @import "./mockups/feed-grid.css";

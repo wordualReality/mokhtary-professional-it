@@ -1,0 +1,81 @@
+---
+/**
+ * @file src/components/aktuelles/AktuellesHub.astro
+ * @summary Drei Eigenentwicklungen plus LinkedIn.
+ */
+import { getAktuellesHub } from '../../data/aktuelles';
+import AktuellesMockup from './AktuellesMockup.astro';
+import type { ProfilLocale } from '../../data/profil-content.locale';
+
+interface Props {
+  locale: ProfilLocale;
+}
+
+const { locale } = Astro.props;
+const hub = getAktuellesHub(locale);
+---
+
+<main id="main-content" class="cluster-systems aktuelles-page">
+  <section class="aktuelles-hero" aria-labelledby="aktuelles-heading">
+    <div class="aktuelles-hero__inner">
+      <p class="aktuelles-kicker">{hub.kicker}</p>
+      <h1 id="aktuelles-heading">{hub.title}</h1>
+      <p class="aktuelles-hero__lead">{hub.lead}</p>
+    </div>
+  </section>
+
+  <section class="aktuelles-grid-wrap" aria-label={hub.kicker}>
+    <ul class="aktuelles-grid" role="list">
+      {
+        hub.cards.map((card) => {
+          const secondaryHref = 'secondaryHref' in card ? card.secondaryHref : undefined;
+          const secondaryCta = 'secondaryCta' in card ? card.secondaryCta : undefined;
+          const hrefExternal = 'hrefExternal' in card && card.hrefExternal;
+          return (
+            <li>
+              <article
+                class:list={['aktuelles-card', card.status === 'soon' && 'aktuelles-card--soon']}
+              >
+                <span class="aktuelles-card__status">{card.statusLabel}</span>
+                <AktuellesMockup product={card.id} locale={locale} />
+                <h2>{card.title}</h2>
+                <p>{card.pitch}</p>
+                <div class="aktuelles-card__actions">
+                  <a
+                    href={card.href}
+                    class="aktuelles-card__cta aktuelles-card__cta--primary"
+                    target={hrefExternal ? '_blank' : undefined}
+                    rel={hrefExternal ? 'noopener noreferrer' : undefined}
+                  >
+                    {card.cta}
+                  </a>
+                  {
+                    secondaryHref && secondaryCta ? (
+                      <a href={secondaryHref} class="aktuelles-card__cta">
+                        {secondaryCta}
+                      </a>
+                    ) : null
+                  }
+                </div>
+              </article>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <aside class="aktuelles-linkedin" aria-labelledby="aktuelles-linkedin-heading">
+      <p class="aktuelles-kicker">{hub.linkedin.kicker}</p>
+      <h2 id="aktuelles-linkedin-heading">{hub.linkedin.title}</h2>
+      <p>{hub.linkedin.body}</p>
+      <a
+        href={hub.linkedin.href}
+        class="aktuelles-linkedin__link"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {hub.linkedin.label}
+      </a>
+    </aside>
+  </section>
+</main>

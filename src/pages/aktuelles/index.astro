@@ -1,0 +1,13 @@
+---
+export const prerender = true;
+import ProfilLaunchLayout from '../../layouts/ProfilLaunchLayout.astro';
+import AktuellesHub from '../../components/aktuelles/AktuellesHub.astro';
+import { getAktuellesHub } from '../../data/aktuelles';
+
+const locale = 'de' as const;
+const hub = getAktuellesHub(locale);
+---
+
+<ProfilLaunchLayout locale={locale} title={hub.meta.title} description={hub.meta.description}>
+  <AktuellesHub locale={locale} />
+</ProfilLaunchLayout>

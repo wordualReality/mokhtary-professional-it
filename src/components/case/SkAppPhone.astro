@@ -1,0 +1,267 @@
+---
+/**
+ * @file src/components/systeme-ki/SkAppPhone.astro
+ * @summary Interaktives Coaching-App-Phone-Mock für /systeme-ki.
+ */
+import {
+  SK_JOURNEYS,
+  SK_STATS,
+  SK_QUICK_ACTIONS,
+  SK_WEEK_DAYS,
+  SK_PLAN_ITEMS,
+  SK_PLAN_TODAY_INDEX,
+  SK_INBOX_ITEMS,
+} from '../../data/sk-app-content';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<aside
+  class:list={['sk-app__phone', compact && 'sk-app__phone--compact']}
+  data-sk-app-phone
+  {...(!compact && { 'data-reveal': true, 'data-reveal-delay': '180' })}
+  aria-label={compact ? 'App-Prototyp-Vorschau' : 'Interaktives App-Mockup'}
+>
+  <div class="phone-frame phone-frame--sk">
+    <span class="phone-frame__notch" aria-hidden="true"></span>
+    <div class="phone-frame__screen phone-frame__screen--app" data-sk-app-screen data-sk-app-tab="home">
+      <div class="sk-app__status" aria-hidden="true">
+        <span class="sk-app__status-time">09:41</span>
+        <div class="sk-app__status-end">
+          <button type="button" class="sk-app__notify" data-sk-app-notify aria-label="Benachrichtigungen">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.5a4 4 0 0 1 4 4v2.2l.8 1.6H3.2l.8-1.6V5.5a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M6.5 13a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="sk-app__notify-badge" data-sk-app-notify-badge>2</span>
+          </button>
+          <span class="sk-app__status-signal"></span>
+        </div>
+      </div>
+
+      <header class="sk-app__header">
+        <span class="sk-app__avatar" aria-hidden="true"></span>
+        <div class="sk-app__header-copy">
+          <p class="sk-app__greeting" data-sk-app-greeting>Guten Morgen, Anna</p>
+          <p class="sk-app__sub" data-sk-app-sub>Heute: Fokus-Session</p>
+        </div>
+      </header>
+
+      <div class="sk-app__panels">
+        <div class="sk-app__panel sk-app__panel--home sk-app__panel--replay" data-sk-app-panel="home">
+          <ul class="sk-app__stats" role="list" aria-label="Übersicht">
+            {SK_STATS.map((stat) => (
+              <li class="sk-app__stat">
+                <span class="sk-app__stat-icon" aria-hidden="true"></span>
+                <span class="sk-app__stat-value" data-sk-app-stat={stat.id}>{stat.value}</span>
+                <span class="sk-app__stat-label">{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <article class="sk-app__journey-hero" data-sk-app-journey-hero>
+            <div class="sk-app__ring" aria-hidden="true">
+              <svg class="sk-app__ring-svg" viewBox="0 0 44 44">
+                <circle cx="22" cy="22" r="18" fill="none" stroke="var(--color-border-soft)" stroke-width="4"/>
+                <circle
+                  class="sk-app__ring-progress"
+                  data-sk-app-ring
+                  cx="22"
+                  cy="22"
+                  r="18"
+                  fill="none"
+                  stroke="url(#skRingGrad)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-dasharray="113"
+                  stroke-dashoffset="36"
+                  transform="rotate(-90 22 22)"
+                />
+                <defs>
+                  <linearGradient id="skRingGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--systems-mint)"/>
+                    <stop offset="100%" stop-color="var(--systems-steel)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="sk-app__ring-value" data-sk-app-progress-value>68%</span>
+            </div>
+            <div class="sk-app__journey-hero-copy">
+              <p class="sk-app__journey-kicker" data-sk-app-journey-kicker>Fokus · 7 Tage</p>
+              <p class="sk-app__journey-day" data-sk-app-journey-day>Tag 4 von 7</p>
+            </div>
+          </article>
+
+          <div class="sk-app__section-head">
+            <span class="sk-app__section-title">Programme</span>
+          </div>
+          <ul class="sk-app__journey-rail" role="list" data-sk-app-rail>
+            {SK_JOURNEYS.map((j) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['sk-app__journey-card', j.id === 'focus' && 'is-journey-active', j.locked && 'is-journey-locked']}
+                  data-sk-app-journey={j.id}
+                  disabled={j.locked}
+                >
+                  <span class:list={['sk-app__journey-card-icon', `sk-app__journey-card-icon--${j.id}`]} aria-hidden="true" />
+                  <span class="sk-app__journey-card-title">{j.title}</span>
+                  <span class="sk-app__journey-card-meta">{j.duration}</span>
+                  {j.locked && <span class="sk-app__journey-lock">Pro</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div class="sk-app__quick" role="group" aria-label="Schnellaktionen">
+            {SK_QUICK_ACTIONS.map((action) => (
+              <button type="button" class="sk-app__quick-btn" data-sk-app-quick={action.id}>
+                <span class:list={['sk-app__quick-icon', `sk-app__quick-icon--${action.id}`]} aria-hidden="true" />
+                <span>{action.label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="sk-app__mini-grid">
+            <button type="button" class="sk-app__mini-card" data-sk-app-card="unit">
+              <span class="sk-app__label">Nächste Einheit</span>
+              <p class="sk-app__text" data-sk-app-next-unit>Atemübung · 6 Min</p>
+            </button>
+            <button type="button" class="sk-app__mini-card" data-sk-app-card="message">
+              <span class="sk-app__label">Coach</span>
+              <p class="sk-app__text sk-app__text--clip" data-sk-app-coach-msg>„Wir sehen uns Donnerstag."</p>
+            </button>
+          </div>
+
+          <button type="button" class="sk-app__cta" data-sk-app-cta>Session starten</button>
+        </div>
+
+        <div class="sk-app__panel" data-sk-app-panel="programme" hidden>
+          <p class="sk-app__panel-title">Alle Programme</p>
+          <ul class="sk-app__programme-list" role="list">
+            {SK_JOURNEYS.map((j) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['sk-app__programme-item', j.id === 'focus' && 'is-journey-active', j.locked && 'is-journey-locked']}
+                  data-sk-app-programme={j.id}
+                  disabled={j.locked}
+                >
+                  <span class:list={['sk-app__programme-icon', `sk-app__journey-card-icon--${j.id}`]} aria-hidden="true" />
+                  <span class="sk-app__programme-copy">
+                    <span class="sk-app__programme-title">{j.title}</span>
+                    <span class="sk-app__programme-meta">{j.tagline} · {j.modules} Module</span>
+                  </span>
+                  {j.locked ? (
+                    <span class="sk-app__journey-lock">Pro</span>
+                  ) : (
+                    <span class="sk-app__programme-pct">{j.progress}%</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sk-app__panel" data-sk-app-panel="plan" hidden>
+          <p class="sk-app__panel-title">Ihr Plan</p>
+          <div class="sk-app__week" role="group" aria-label="Woche" data-sk-app-week>
+            {SK_WEEK_DAYS.map((day, i) => (
+              <button
+                type="button"
+                class:list={['sk-app__week-day', i === SK_PLAN_TODAY_INDEX && 'is-week-active']}
+                data-sk-app-week-day={i}
+              >
+                {day}
+              </button>
+            ))}
+          </div>
+          <ul class="sk-app__plan-list" role="list" data-sk-app-plan-list>
+            {SK_PLAN_ITEMS.map((item) => (
+              <li data-sk-app-plan-row data-journey={item.journeyId} data-day={item.dayIndex}>
+                <button
+                  type="button"
+                  class:list={['sk-app__plan-item', item.done && 'is-plan-done']}
+                  data-sk-app-plan-item={item.id}
+                >
+                  <span class="sk-app__plan-check" aria-hidden="true"></span>
+                  <span class="sk-app__plan-copy">
+                    <span class="sk-app__plan-title">{item.title}</span>
+                    <span class="sk-app__plan-meta">{item.meta}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sk-app__panel" data-sk-app-panel="inbox" hidden>
+          <p class="sk-app__panel-title">Inbox</p>
+          <ul class="sk-app__inbox-list" role="list">
+            {SK_INBOX_ITEMS.map((item) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['sk-app__inbox-item', item.unread && 'is-unread']}
+                  data-sk-app-inbox-item={item.id}
+                >
+                  <span class:list={['sk-app__inbox-avatar', `sk-app__inbox-avatar--${item.from.toLowerCase()}`]} aria-hidden="true" />
+                  <span class="sk-app__inbox-copy">
+                    <span class="sk-app__inbox-from">{item.from}</span>
+                    <span class="sk-app__inbox-text">{item.text}</span>
+                  </span>
+                  {item.unread && <span class="sk-app__inbox-dot" aria-hidden="true"></span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="sk-app__toast" data-sk-app-toast hidden>
+        <span class="sk-app__toast-icon" aria-hidden="true"></span>
+        <span data-sk-app-toast-text>Push · Session in 10 Min</span>
+      </div>
+
+      <div class="sk-app__sheet" data-sk-app-sheet hidden>
+        <p class="sk-app__sheet-kicker">Live-Session</p>
+        <p class="sk-app__sheet-title" data-sk-app-sheet-title>Atemübung</p>
+        <p class="sk-app__sheet-timer" data-sk-app-sheet-timer>0:00</p>
+        <button type="button" class="sk-app__sheet-close" data-sk-app-sheet-close>Beenden</button>
+      </div>
+
+      <nav class="sk-app__tabs" aria-label="App-Navigation">
+        <button type="button" class="sk-app__tab sk-app__tab--active" data-sk-app-tab="home" aria-pressed="true">
+          <svg class="sk-app__tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 10.5 10 4l7 6.5V16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>Heute</span>
+        </button>
+        <button type="button" class="sk-app__tab" data-sk-app-tab="programme" aria-pressed="false">
+          <svg class="sk-app__tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M3 8h14M7 4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>Programme</span>
+        </button>
+        <button type="button" class="sk-app__tab" data-sk-app-tab="plan" aria-pressed="false">
+          <svg class="sk-app__tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 5h12M4 10h8M4 15h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span>Plan</span>
+        </button>
+        <button type="button" class="sk-app__tab" data-sk-app-tab="inbox" aria-pressed="false">
+          <svg class="sk-app__tab-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="m3 5 7 5 7-5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>Inbox</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+</aside>

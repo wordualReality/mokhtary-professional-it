@@ -1,0 +1,43 @@
+---
+/**
+ * @file src/components/layout/CrossDomainReferral.astro
+ * @summary Footer cross-link to AydinStudios for studio services.
+ */
+interface Props {
+  locale?: 'de' | 'en';
+}
+
+const { locale = 'en' } = Astro.props;
+
+const copy =
+  locale === 'en'
+    ? {
+        studioText: 'For websites, visibility and digital customer acquisition:',
+        studioLabel: 'AydinStudios.de',
+        studioHref: 'https://aydinstudios.de',
+        productText: 'Kanzlei-Kontroll-Suite product:',
+        productLabel: 'Revidia.de',
+        productHref: 'https://revidia.de',
+      }
+    : {
+        studioText: 'Für Websites, Sichtbarkeit und digitale Kundengewinnung:',
+        studioLabel: 'AydinStudios.de',
+        studioHref: 'https://aydinstudios.de',
+        productText: 'Produkt Kanzlei-Kontroll-Suite:',
+        productLabel: 'Revidia.de',
+        productHref: 'https://revidia.de',
+      };
+---
+
+<p class="cross-domain-referral">
+  {copy.studioText}
+  <a href={copy.studioHref} class="cross-domain-referral__link" rel="noopener noreferrer" target="_blank">
+    {copy.studioLabel}
+  </a>
+</p>
+<p class="cross-domain-referral">
+  {copy.productText}
+  <a href={copy.productHref} class="cross-domain-referral__link" rel="noopener noreferrer" target="_blank">
+    {copy.productLabel}
+  </a>
+</p>

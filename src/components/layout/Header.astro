@@ -8,7 +8,8 @@ import {
   professionalNavItemsEn,
   professionalItDeHref,
   professionalItEnHref,
-  resolveProfessionalNavHref,
+  resolveNavItemHref,
+  localeToggleHref,
   navLinkClass,
   navLinkMobileClass,
   langLinkClass,
@@ -25,7 +26,7 @@ const homeHref = locale === 'en' ? professionalItEnHref : professionalItDeHref;
 const homeLabel = locale === 'en' ? 'Back to home page' : 'Zur Startseite';
 const professionalNavItems = locale === 'en' ? professionalNavItemsEn : professionalNavItemsDe;
 const professionalBaseHref = locale === 'en' ? professionalItEnHref : professionalItDeHref;
-const langToggleHref = locale === 'en' ? professionalItDeHref : professionalItEnHref;
+const langToggleHref = localeToggleHref(current, locale);
 const langToggleLabel = locale === 'en' ? 'DE' : 'EN';
 const langToggleAria =
   locale === 'en' ? 'Zur deutschen Version wechseln' : 'Switch to English version';
@@ -61,8 +62,11 @@ const mobileNavAria = locale === 'en' ? 'Page navigation mobile' : 'Seitennaviga
           professionalNavItems.map((item) => (
             <li>
               <a
-                href={resolveProfessionalNavHref(item.hash, current, professionalBaseHref)}
+                href={resolveNavItemHref(item, current, professionalBaseHref)}
                 class={navLinkClass}
+                aria-label={item.ariaLabel}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
               >
                 {item.label}
               </a>
@@ -116,8 +120,11 @@ const mobileNavAria = locale === 'en' ? 'Page navigation mobile' : 'Seitennaviga
       {
         professionalNavItems.map((item) => (
           <a
-            href={resolveProfessionalNavHref(item.hash, current, professionalBaseHref)}
+            href={resolveNavItemHref(item, current, professionalBaseHref)}
             class={navLinkMobileClass}
+            aria-label={item.ariaLabel}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
           >
             {item.label}
           </a>

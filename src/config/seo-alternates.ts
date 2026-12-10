@@ -22,6 +22,8 @@ const pathToDeOnDe: Record<string, string> = {
   '/datenschutz': '/datenschutz',
   '/en/imprint': '/impressum',
   '/en/privacy': '/datenschutz',
+  '/aktuelles': '/aktuelles',
+  '/en/aktuelles': '/aktuelles',
 };
 
 const pathToEnOnDe: Record<string, string> = {
@@ -31,6 +33,8 @@ const pathToEnOnDe: Record<string, string> = {
   '/datenschutz': '/en/privacy',
   '/en/imprint': '/en/imprint',
   '/en/privacy': '/en/privacy',
+  '/aktuelles': '/en/aktuelles',
+  '/en/aktuelles': '/en/aktuelles',
 };
 
 export function resolveSeoForMokhtaryDe(

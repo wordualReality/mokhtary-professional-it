@@ -14,3 +14,7 @@ function matches(...prefixes: string[]): boolean {
 if (matches('/', '/en')) {
   void import('./bundles/profil-bundle.ts');
 }
+
+if (matches('/aktuelles', '/en/aktuelles')) {
+  void import('./sk-app-phone.ts');
+}
