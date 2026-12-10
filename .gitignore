@@ -31,3 +31,4 @@ public/images/_archive-uploads/
 # jetbrains setting folder
 .idea/
 public/videos/
+.hostinger/
