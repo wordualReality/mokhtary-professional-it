@@ -12,5 +12,8 @@ RewriteRule ^en/(.*)$ https://mokhtary.com/$1 [R=301,L]
 RewriteRule ^impressum/?$ https://mokhtary.com/de/impressum [R=301,L]
 RewriteRule ^datenschutz/?$ https://mokhtary.com/de/datenschutz [R=301,L]
 
+# Suchmaschinen finden die Sitemap der kanonischen Site, nicht ein 404 unter /de.
+RewriteRule ^sitemap(-index)?\.xml$ https://mokhtary.com/sitemap.xml [R=301,L]
+
 RewriteCond %{HTTP_HOST} ^(www\.)?mokhtary\.de$ [NC]
 RewriteRule ^(.*)$ https://mokhtary.com/de/$1 [R=301,L]
